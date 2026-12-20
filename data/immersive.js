@@ -18,7 +18,8 @@
 // The dashboard reads this file — nothing else to touch.
 //
 // Everything below the roster fields comes from the participants' own weekly
-// dossiers (Chapters 1–5, Weeks 1–5). No marks, scores or assessment comments
+// dossiers (Chapters 1–7, Weeks 1–7, including the Final Presentation and the
+// Technical Memo). No marks, scores or assessment comments
 // are held here; `confidence` is the participant's own self-rating from their
 // Evidence Lead's Logbook. Participants with no entry beyond the roster have
 // not submitted. Note that this is a static site and the participant-view gate
@@ -29,9 +30,9 @@
 // a complete dashboard looks like.
 
 window.IMMERSIVE = {
-  currentWeek: 5,                 // last marked week; bump after each deadline
+  currentWeek: 7,                 // last marked week; bump after each deadline
   startDate: "2026-10-05",
-  updated: "2026-11-13",
+  updated: "2026-12-20",
   exampleId: "amrosea",           // worked example, read from window.SAMPLE_RECORDS
 
   // Evidence Map axes — identical to the Country Evidence Dossier.
@@ -84,7 +85,7 @@ window.IMMERSIVE = {
       focus: "Deliver the national plan for impact assessment." }
   ],
 
-  // Participants, with everything their Weeks 1–5 dossiers produced. Roster
+  // Participants, with everything their Weeks 1–7 dossiers produced. Roster
   // fields (name, country, region, organisation, role) come from the cohort
   // list; focus, minister_question, hunch, headline, journey, cells and
   // logbook are taken from the submitted chapters. A participant carrying
@@ -105,8 +106,8 @@ window.IMMERSIVE = {
         3: { status: "draft", key: "IDREA 2018–19 identified (12,448 households), but it predates Kwenda, so no national survey can yet identify the scheme" },
         4: { status: "submitted", key: "Counterfactual built on the phased comuna rollout — PSM-DiD, 4,000 households, baseline before the first payment, midline at 12 months, endline at 24–36" },
         5: { status: "draft", key: "The cost of collecting the cash named as an administrative blind spot, with payment brigades proposed; 5.1 repeats one design across all three outcomes" },
-        6: { status: "not_started", key: "" },
-        7: { status: "not_started", key: "" }
+        6: { status: "submitted", key: "Eleven-slide deck; three priorities built on existing infrastructure — CASIs, ADECOS and the Cadastro Social Único — given 8.16% inflation and debt at 51.2% of GDP" },
+        7: { status: "draft", key: "Memo delivered with a CSU cross-match against SIGFE, INSS and bank records as the quick win; the closing-the-loop annex and final confidence check left as template text" }
       },
       cells: [
         { level: "input", method: "admin", status: "green", text: "12 schemes inventoried with institution, legal basis and programme type" },
@@ -127,7 +128,44 @@ window.IMMERSIVE = {
       ] },
 
     { id: "p-sebastian", name: "Sean Sebastian", country: "Belize", region: "Americas",
-      organisation: "Social Security Board", role: "Manager, Statistical Services" },
+      organisation: "Social Security Board", role: "Manager, Statistical Services",
+      focus: { anchor_scheme: "Retirement Pension, Long-Term Benefits Branch (Social Security Act, Cap. 44)",
+               function: "Old age",
+               scheme_type: "Contributory social insurance · cash, monthly for life · earnings-related with a statutory minimum, not means-tested",
+               target_group: "Insured persons aged 65+ (or 60–64 and not employed) with at least 500 weekly contributions" },
+      minister_question: "Should the SSB raise the minimum Retirement Pension (BZ$47 a week, about BZ$204 a month) toward the national poverty line and index pensions to inflation, given its likely effect on old-age poverty and consumption in pensioner households, especially women's, and on the Long-Term Benefits Branch's solvency?",
+      hunch: "A higher, indexed minimum would sharply cut poverty among the lowest-paid pensioners, most of them women and rural, at modest cost if few sit at the floor — but the larger exclusion is the 500-contribution qualifying threshold, which a higher minimum does not touch.",
+      headline: "44% of Belizeans aged 65+ receive an SSB retirement pension (men 55%, women 34%), and the minimum pension is 40% of the poverty line",
+      journey: {
+        1: { status: "submitted", key: "System map across nine functions; the Two-Thirds-style contributory pillar dominant, 12,372 pensioners at end-2025 and reserves projected to deplete around 2046" },
+        2: { status: "submitted", key: "Coverage 44.4% of those aged 65+ (men 54.5%, women 34.3%); 37% of 2025 retirement claims ended in a one-off grant, 42.5% for women" },
+        3: { status: "submitted", key: "HBS records every member's social security number at IB2a, so linkage can identify pensioners exactly; SPOT on Fiji doubles the poverty cut for 1.2% of GDP" },
+        4: { status: "submitted", key: "Fuzzy RDD at the 500-contribution threshold, about 3,000 households and a pre-specified 10% smallest effect that matters" },
+        5: { status: "submitted", key: "Three qualitative designs on who controls the pension and why workers fall short of 500 weeks, plus participatory resource-flow mapping" },
+        6: { status: "submitted", key: "Gap map makes the missing link between pension receipt and household poverty decisive; a pilot linkage on HBS 2018/19 added as a quick win" },
+        7: { status: "not_started", key: "" }
+      },
+      cells: [
+        { level: "input", method: "admin", status: "green", text: "Contributions at 10% of insurable earnings, reserves BZ$818.6m; 128,277 contributors — 70.0% of the labour force" },
+        { level: "output", method: "admin", status: "green", text: "12,372 retirement pensioners (7,610 men, 4,762 women), 688 one-off grants; minimum BZ$204 and average BZ$586 a month" },
+        { level: "outcome", method: "admin", status: "green", text: "Coverage 44.4% of those aged 65+, a 20-point gender gap; the minimum is 40.1% of the poverty line, the average 37.8% of the average wage" },
+        { level: "impact", method: "admin", status: "red", text: "Nothing links pension records to household income or poverty, and nothing is held on the 15,479 people aged 65+ without a pension" },
+        { level: "input", method: "survey", status: "amber", text: "HBS item IB2a records every member's social security number — the route to linkage — but asks nothing about contributions paid" },
+        { level: "output", method: "survey", status: "red", text: "Item II6.4 pools the SSB pension with public-service, private and foreign pensions, so the scheme cannot be separated" },
+        { level: "impact", method: "survey", status: "amber", text: "42.6% of people aged 65+ were poor in 2018, and 45% of those living alone, but no table reports poverty by pension receipt" },
+        { level: "impact", method: "microsim", status: "amber", text: "ESCAP SPOT on Fiji: raising the floor more than doubles the poverty cut, 7.1% to 15.8%, at 1.2% of GDP — comparator data, and it overstates Belize's gain" },
+        { level: "outcome", method: "ie", status: "amber", text: "Fuzzy RDD at 500 contributions with a DiD extension once the minimum rises; about 3,000 households, BZ$555,000, results 2028" },
+        { level: "input", method: "distribution", status: "amber", text: "Fiscal incidence on contributions by quintile designed; the HBS does not ask whether contributions are paid, so it needs the linkage" },
+        { level: "outcome", method: "qual", status: "amber", text: "About 30 private interviews with pensioners paid at or near the minimum on who decides how the pension is spent — A3, which the simulation assumes away" },
+        { level: "input", method: "qual", status: "amber", text: "25 life histories with grant recipients and near-threshold pensioners on why people fall short of 500 weeks: informality, care breaks, unpaid contributions" }
+      ],
+      logbook: [
+        { wk: 2, confidence: 2, moved: "Unchanged from Week 1: the indicators establish coverage and adequacy, but nothing connects a pension to household welfare", feedback_from: "Ministry of Finance", changed: "Built the theory of change with A1 as the riskiest link, and computed eleven indicators including the 20-point gender coverage gap" },
+        { wk: 3, confidence: 2, moved: "The audit found the route to the answer — the HBS already records each member's social security number — and the simulation gave an order of magnitude, but both rest on Fiji's data and favourable assumptions", feedback_from: "NSO survey manager (none received)", changed: "Audited six questionnaire items with exact wording, proposed three survey improvements and added the SPOT baseline and reform scenario with its limits" },
+        { wk: 4, confidence: 2, moved: "A credible design now exists with a pre-specified smallest effect that matters, but there is no result yet and the power check demands a larger sample than first planned", feedback_from: "Social partner (Tripartite Council; none received)", changed: "Added pre-registration, a tripartite steering group, consent for linkage and a financing outcome for employers; raised the sample to about 3,000 households" },
+        { wk: 5, confidence: 2, moved: "Flat since Week 1. The qualitative design closes the 'why' gaps — who controls the pension and why people fall short of 500 contributions — but there are still no Belize results", feedback_from: "Community representative", changed: "Designed three qualitative studies and participatory resource-flow mapping; added entry through village alcaldes, local languages, a safeguarding referral plan and snowball sampling for people who never registered" },
+        { wk: 6, confidence: 2, moved: "The synthesis shows a clear route — linkage, RDD and qualitative work could answer the question by 2028 — but no Belize evidence on household effects exists yet", feedback_from: "Facilitator; live session with the Council as Chief of Staff", changed: "Built the gap map and the assessment of approaches, and after the facilitator asked when the 2025/26 HBS would be available, added a pilot linkage on HBS 2018/19 as a quick win" }
+      ] },
 
     { id: "p-aitimova", name: "Shynar Aitimova", country: "Kazakhstan", region: "Europe & Central Asia",
       organisation: "State Social Insurance Fund", role: "Chief Manager",
@@ -144,8 +182,8 @@ window.IMMERSIVE = {
         3: { status: "submitted", key: "Survey verified down to forms D 003 and D 004; D 004 pools the job-loss payment with all other benefits" },
         4: { status: "submitted", key: "Entitlement-exposure difference-in-differences assigned on pre-2027 rules; no power calculation or cost figure yet" },
         5: { status: "submitted", key: "Three qualitative designs on the same 4–6 against 1–3 month exposure groups as the DiD; financial diaries with follow-ups at months 3, 6 and 12" },
-        6: { status: "not_started", key: "" },
-        7: { status: "not_started", key: "" }
+        6: { status: "submitted", key: "Ten-slide deck setting the 2027 reform against ILO benchmarks — C102 allows 13 weeks in 12 months, C168 sets 26 weeks a spell" },
+        7: { status: "submitted", key: "Memo advises measuring verified employment, earnings and hardship before calling the reform a success; lost protection may exceed the employment gain" }
       },
       cells: [
         { level: "input", method: "admin", status: "green", text: "Social Code rules documented: 0.45 replacement coefficient, contribution-period factor, financing" },
@@ -164,7 +202,9 @@ window.IMMERSIVE = {
         { wk: 2, confidence: 2, moved: "Observable indicators and critical data gaps defined, but no causal evidence and no SSI workbook", feedback_from: "Ministry of Labour (reply not received)", changed: "Added a reform-specific theory of change, baseline figures and three testable assumptions" },
         { wk: 3, confidence: 2, moved: "Survey design, poverty definition and the D 004 combined item verified; still no SSIF-linked microdata", feedback_from: "NSO survey manager (reply not received)", changed: "Audited five modules, proposed three improvements and documented a rule-based entitlement illustration" },
         { wk: 4, confidence: 2, moved: "A clearer counterfactual and linked-data plan, but no claimant panel, pre-trend test or post-2027 outcome", feedback_from: "Social partner (reply not received)", changed: "Added an entitlement-exposure DiD, financial-hardship outcomes and three updated assumptions" },
-        { wk: 5, confidence: 2, moved: "Qualitative methods, respondent groups and repeat follow-up are now specified, but the linked person-level records and the 2027 outcomes still do not exist", feedback_from: "Community representative (reply not received — fourth week running)", changed: "Designed three outcome-specific studies on the same exposure groups as the DiD, included eligible non-claimants to reach non-take-up, and extended the independent-researcher safeguard to the initial thematic coding" }
+        { wk: 5, confidence: 2, moved: "Qualitative methods, respondent groups and repeat follow-up are now specified, but the linked person-level records and the 2027 outcomes still do not exist", feedback_from: "Community representative (reply not received — fourth week running)", changed: "Designed three outcome-specific studies on the same exposure groups as the DiD, included eligible non-claimants to reach non-take-up, and extended the independent-researcher safeguard to the initial thematic coding" },
+        { wk: 6, confidence: 2, moved: "Held at 2 on slide 10: the whole system is now mapped against the reform, but nothing in it establishes an employment effect", feedback_from: "Live session — Council as Chief of Staff", changed: "Built the ten-slide deck, set the 2027 reform against the ILO duration benchmarks and ranked three priorities around a linked SSIF–employment panel" },
+        { wk: 7, confidence: 2, moved: "Unchanged at 2: the design is clearer, but causal evidence is still missing and no later Council score is recorded", feedback_from: "No formal Council verdict documented", changed: "Delivered the memo: entitlement losses can be estimated and SSIF savings illustrated, but faster re-employment cannot be, so the advice is to measure verified employment, earnings and hardship first and add safeguards for the households that lose most" }
       ] },
 
     { id: "p-mamo", name: "Bernard Mamo", country: "Malta", region: "Europe & Central Asia",
@@ -182,8 +222,8 @@ window.IMMERSIVE = {
         3: { status: "revised", key: "EU-SILC cannot split basic from non-basic pay; the TRR microsimulation returns €2.65 of pension per €1 for men, €3.24 for women" },
         4: { status: "revised", key: "Full simulation on 307,625 contributor records; DiD with continuous exposure; net €0.71 of liability per €1 collected" },
         5: { status: "revised", key: "A household panel, pay-slip focus groups and employer interviews — one design per outcome; recruitment extended beyond the unions after the Council challenge" },
-        6: { status: "not_started", key: "" },
-        7: { status: "not_started", key: "" }
+        6: { status: "submitted", key: "Ten-slide deck: the scheme counts basic pay only, reaches 73% of men against 25% of women aged 61+, and turns from +3.0% of GDP in 2030 to −3.4% in 2070" },
+        7: { status: "revised", key: "Memo answers yes to a redesigned phase-in: median replacement rate 48.7% to 53.7%, pension credit at 84%, first €1,000 exempt, reserve ring-fenced" }
       },
       cells: [
         { level: "input", method: "admin", status: "green", text: "19 schemes, €4.36bn; Two-Thirds Pension €729.3m, about 3.0% of GDP (2025)" },
@@ -204,7 +244,9 @@ window.IMMERSIVE = {
         { wk: 2, confidence: 4, moved: "Payroll records can measure the income shock directly; household effects and the employer response still need survey data", feedback_from: "Ministry of Finance", changed: "Reframed A3 as the net fiscal effect — present value of added liability per €1 of extra contributions" },
         { wk: 3, confidence: 4, moved: "The microsimulation shows who gains and by how much, but group sizes and household income remain untested", feedback_from: "NSO survey manager", changed: "Replaced the E1a follow-up question with linkage of EU-SILC to Class 1 and FS3 records" },
         { wk: 4, confidence: 4, moved: "The full simulation gives the net fiscal effect (€0.71 per €1), and the design can test the employer response from 2027", feedback_from: "Social partner", changed: "Redesigned the package (pension credit, €1,000 exemption, ring-fenced reserve) and added employer × year effects and a triple difference" },
-        { wk: 5, confidence: 4, moved: "Held at 4: the design can now explain what the payroll records cannot — how low-paid households absorb the loss, how workers value the credit and how employers respond, including in cash — but none of that evidence exists yet and the record linkage is still the main gap", feedback_from: "Community representative", changed: "Extended recruitment beyond the unions to migrant community groups, churches and agency workers with interviewers in workers' own languages; paired the data-sharing priority with the fieldwork; added A1 by sex and the reserve's return at 3% and 5%; made the yearly pension credit an intermediate outcome of the evaluation" }
+        { wk: 5, confidence: 4, moved: "Held at 4: the design can now explain what the payroll records cannot — how low-paid households absorb the loss, how workers value the credit and how employers respond, including in cash — but none of that evidence exists yet and the record linkage is still the main gap", feedback_from: "Community representative", changed: "Extended recruitment beyond the unions to migrant community groups, churches and agency workers with interviewers in workers' own languages; paired the data-sharing priority with the fieldwork; added A1 by sex and the reserve's return at 3% and 5%; made the yearly pension credit an intermediate outcome of the evaluation" },
+        { wk: 6, confidence: 4, moved: "Held at 4 through the presentation: the three priorities each test one assumption, but none of them has reported yet", feedback_from: "Live session — Council as Chief of Staff", changed: "Built the ten-slide deck and set the three priorities against A1, A2 and A3: the EU-SILC linkage with the qualitative panel, itemised payroll returns from 2027, and an actuarial valuation of the reserve" },
+        { wk: 7, confidence: 4.5, moved: "Up from 4 after Live session 7a: modelling income replacement and poverty in retirement answered both Council questions and strengthened the adequacy case, but A1 and A2 remain untested, so it does not reach 5", feedback_from: "Council as Chief of Staff (Felix, Aitimova)", changed: "Named one decision the evidence must serve — go or pause at the 50% step in 2028 — and made replacement rates and retirement poverty headline outcomes of the actuarial valuation, so the credit rate is chosen against adequacy as well as cost" }
       ] },
 
     { id: "p-felix", name: "Ngozi Felix", country: "Nigeria", region: "Africa",
@@ -219,21 +261,31 @@ window.IMMERSIVE = {
       journey: {
         1: { status: "submitted", key: "System map complete across nine functions, holding registrations, active contributors and pension recipients apart throughout" },
         2: { status: "submitted", key: "Funded-registration share 5.87%; the 30.9% female share labelled registration composition, not women's coverage" },
-        3: { status: "not_started", key: "" },
-        4: { status: "not_started", key: "" },
-        5: { status: "not_started", key: "" },
-        6: { status: "not_started", key: "" },
+        3: { status: "submitted", key: "GHS-Panel Wave 5 audited: no module identifies a Micro Pension account; the India SPOT comparator models a social pension, not CPS contributions" },
+        4: { status: "submitted", key: "Cluster-randomised phased offer of assisted flexible deposit services; primary outcome is a verified contribution in six of the following twelve months" },
+        5: { status: "submitted", key: "Three qualitative outcomes on why registration does not become saving; recruitment taken off agent and association lists to reach home-based women" },
+        6: { status: "submitted", key: "Gap map shows administrative and impact-evaluation routes as the only promising ones; priorities led by a 12-month gender-aware continuity study" },
         7: { status: "not_started", key: "" }
       },
       cells: [
         { level: "input", method: "admin", status: "green", text: "PRA 2014, PenCom supervision and the voluntary Micro Pension channel documented" },
         { level: "output", method: "admin", status: "green", text: "10,583,853 cumulative RSAs; 172,936 Micro Pension registrations of which 10,155 funded (2024)" },
         { level: "outcome", method: "admin", status: "red", text: "Six-of-twelve-month contribution continuity needs PFA transaction records, which are not published" },
-        { level: "impact", method: "admin", status: "red", text: "Registration and asset stocks do not establish monthly pension adequacy" }
+        { level: "impact", method: "admin", status: "red", text: "Registration and asset stocks do not establish monthly pension adequacy" },
+        { level: "input", method: "survey", status: "amber", text: "GHS-Panel Wave 5 §5A records accounts and saving, but cannot separate a Micro Pension RSA from any other account" },
+        { level: "output", method: "survey", status: "red", text: "Income code 103 gives a household pension total with no person, source or account behind it; too few MPP cases to analyse" },
+        { level: "impact", method: "microsim", status: "red", text: "The ESCAP India illustration (old-age poverty 67% to 59%) models a tax-funded social pension — it cannot simulate CPS contributions or balances" },
+        { level: "output", method: "ie", status: "amber", text: "Cluster-randomised phased service offer; intention-to-treat on a verified contribution in six of twelve months, with hardship as a safeguard outcome" },
+        { level: "input", method: "qual", status: "amber", text: "Confidential interviews and deposit-history timelines with funded, inactive and never-enrolled registrants in Aba and Umuahia" },
+        { level: "outcome", method: "qual", status: "amber", text: "Income and expense calendars with women traders and home-based workers on what a contribution displaces — food, school fees, business cash flow" }
       ],
       logbook: [
         { wk: 1, confidence: 3, moved: "PenCom reports registrations and pension assets, but these establish neither active participation nor adequacy for informal workers", feedback_from: "Obinna Uzuegbu (Fellow Evidence Lead)", changed: "Sharpened the question around sustained contributions and adequate retirement income" },
-        { wk: 2, confidence: 3, moved: "The 5.87% funded share is clearer than registration alone, but shows neither contribution frequency nor retirement adequacy", feedback_from: "Obinna Uzuegbu (Ministry of Finance)", changed: "Added a six-of-twelve-month continuity indicator and named PFA monthly transaction records as the missing evidence" }
+        { wk: 2, confidence: 3, moved: "The 5.87% funded share is clearer than registration alone, but shows neither contribution frequency nor retirement adequacy", feedback_from: "Obinna Uzuegbu (Ministry of Finance)", changed: "Added a six-of-twelve-month continuity indicator and named PFA monthly transaction records as the missing evidence" },
+        { wk: 3, confidence: 2, moved: "Down from 3: the India comparator shows a poverty-protection mechanism but cannot test CPS contribution continuity, and the GHS holds no identified Micro Pension group", feedback_from: "Uzuegbu, Mgbemena and Aitimova (NSO)", changed: "Named the India illustration's $365 PPP threshold, proposed the ILO C102 40%-after-30-years benchmark, and prioritised monthly PFA records, a recurring survey filter and an informal-worker booster" },
+        { wk: 4, confidence: 2, moved: "The identification strategy is stronger now an extra service can be phased fairly, but linked monthly PFA data, informal-worker sampling and cost evidence are all still missing", feedback_from: "Obinna Uzuegbu (social partner)", changed: "Clarified that the lottery estimates the effect of offering the service rather than of taking it up; required pre-allocation rosters and uptake audits; kept the affordability and sequencing safeguards" },
+        { wk: 5, confidence: 2, moved: "Week 5 names the behavioural evidence needed, but verified monthly PFA data remain unavailable", feedback_from: "Obinna Uzuegbu (community representative)", changed: "Mapped three qualitative outcomes, added off-list recruitment to reach home-based women and non-members, and made explaining sustained saving the priority before any reform" },
+        { wk: 6, confidence: 2, moved: "Registration statistics exist; contribution histories and causal evidence on flexibility do not", feedback_from: "Live session — Council verdict pending at submission", changed: "Completed the gap map and three priorities, led by a 12-month gender-aware continuity study, with a funded-to-continuing-saving dashboard as the quick win" }
       ] },
 
     { id: "p-mgbemena", name: "Chioma Mgbemena", country: "Nigeria", region: "Africa",
@@ -251,8 +303,8 @@ window.IMMERSIVE = {
         3: { status: "revised", key: "Only 48 maritime workers in NLSS 2023; the cohort model puts the maritime median at ₦23,385 against ₦63,281" },
         4: { status: "revised", key: "Randomised phase-in across 725 employers, MDE about 5.5 points, denominator moved from payroll to total crew" },
         5: { status: "revised", key: "Survivors' claims added as a qualitative outcome; recruitment taken outside union channels and the data match widened to the full NIMASA register" },
-        6: { status: "not_started", key: "" },
-        7: { status: "not_started", key: "" }
+        6: { status: "submitted", key: "Gap map shows all three promising methods resting on one action — the NIMASA–PenCom data link; NIMASA capturing the RSA PIN itself added as a quick win" },
+        7: { status: "submitted", key: "Memo answers yes with conditions: no unremitted months in the past twelve, checked monthly against PenCom rather than at licence renewal, phased in randomised waves" }
       },
       cells: [
         { level: "input", method: "admin", status: "green", text: "17 schemes inventoried; CPS holds 11.39m RSAs and ₦31.8tn in assets (August 2026)" },
@@ -274,7 +326,9 @@ window.IMMERSIVE = {
         { wk: 2, confidence: 2, moved: "National coverage and adequacy baselines now in place: 14.6%, 4.8%, average pension 88% of the minimum wage", feedback_from: "Ministry of Finance (Mamo)", changed: "Revised the licence check from renewal-only to continuous NIMASA–PenCom matching, with a verification-cost line" },
         { wk: 3, confidence: 2, moved: "The simulator answers the Committee's cost question, not the remittance question; the survey holds only 48 maritime workers", feedback_from: "NSO survey manager", changed: "Replaced the pension module with one filter question funded by dropping s4q57g–k, and added consent-based PenCom linkage" },
         { wk: 4, confidence: 2, moved: "A randomised phase-in gives a credible comparison and 725 employers detect about 5.5 points; the data link still does not exist", feedback_from: "Social partner (Mamo)", changed: "Moved the denominator from payroll to total crew with union validation, and made the casual share a co-primary safeguard outcome" },
-        { wk: 5, confidence: 3, moved: "Up from 2: the qualitative design explains why remittance fails and who leaves the payroll, which neither the administrative data nor the Week 4 DiD can show", feedback_from: "Community representative (Mamo)", changed: "Added recruitment outside union channels through community and religious groups, RSA balance checks with PenCom as a return to participants, survivors as a qualitative outcome, and widened the data match from crew lists to the full NIMASA register, flagging daily-paid labourers on no list as a remaining gap" }
+        { wk: 5, confidence: 3, moved: "Up from 2: the qualitative design explains why remittance fails and who leaves the payroll, which neither the administrative data nor the Week 4 DiD can show", feedback_from: "Community representative (Mamo)", changed: "Added recruitment outside union channels through community and religious groups, RSA balance checks with PenCom as a return to participants, survivors as a qualitative outcome, and widened the data match from crew lists to the full NIMASA register, flagging daily-paid labourers on no list as a remaining gap" },
+        { wk: 6, confidence: 3, moved: "Held at 3: putting the chapters side by side showed the three most promising methods all depend on one action, the NIMASA–PenCom data link, so the path is clear even though the evidence is not in hand", feedback_from: "Live session — Council as Chief of Staff", changed: "Synthesised Chapters 1–5 into the gap map, assessment and three priorities, and added NIMASA's own capture of the RSA PIN in seafarer registration and crew-list filing as a low-cost quick win" },
+        { wk: 7, confidence: 3, moved: "Unchanged at 3, up from 1 in Week 1; it will rise only once NIMASA and PenCom records are actually linked", feedback_from: "Council as Chief of Staff", changed: "Delivered the memo: yes with conditions — monthly matching rather than renewal-only checks, randomised waves so that within two years the Minister can see whether remittance rises without crew being pushed into casual work" }
       ] },
 
     { id: "p-okoh", name: "Nneka Esther Okoh", country: "Nigeria", region: "Africa",
@@ -292,21 +346,32 @@ window.IMMERSIVE = {
       journey: {
         1: { status: "submitted", key: "System map and stakeholder table complete across nine functions, with informal credit providers added after Council feedback" },
         2: { status: "submitted", key: "Adequacy about 5.2% of the CPI-adjusted household poverty threshold; ₦40.1bn recorded as transfers plus direct costs" },
-        3: { status: "not_started", key: "" },
-        4: { status: "not_started", key: "" },
-        5: { status: "not_started", key: "" },
-        6: { status: "not_started", key: "" },
-        7: { status: "not_started", key: "" }
+        3: { status: "submitted", key: "NLSS §12A names the programme and asks about the last payment; the World Bank scale-up model costs about ₦157,000 per additional poverty exit" },
+        4: { status: "submitted", key: "Difference-in-differences on a payment-reliability upgrade, with 30-day food insecurity as the primary outcome and no entitlement withheld" },
+        5: { status: "submitted", key: "Three qualitative outcomes on food, borrowing and control of the cash; recruitment extended to registered-but-unpaid and never-registered households" },
+        6: { status: "submitted", key: "Priorities led by an independent 12-month payment-to-welfare study, with a monthly exception dashboard of scheduled, settled and failed payments as the quick win" },
+        7: { status: "submitted", key: "Memo stays provisional: fix what stops authorised transfers reaching households, but a verified payment trail is needed before ranking reliability against size or reach" }
       },
       cells: [
         { level: "input", method: "admin", status: "green", text: "Six schemes inventoried; ₦40.1bn recorded as transfers plus direct costs, not programme expenditure" },
         { level: "output", method: "admin", status: "green", text: "About 1.94m beneficiary households (2022), roughly 4.75% of an estimated 40.82m households" },
         { level: "outcome", method: "admin", status: "amber", text: "₦5,000 a month is about 5.2% of the CPI-adjusted household poverty threshold; the sex row is left blank" },
-        { level: "impact", method: "admin", status: "red", text: "Payment timeliness and completeness are not recorded, so regularity cannot yet be measured" }
+        { level: "impact", method: "admin", status: "red", text: "Payment timeliness and completeness are not recorded, so regularity cannot yet be measured" },
+        { level: "output", method: "survey", status: "green", text: "NLSS 2018/19 §12A names 'Beta Don Come' and asks the month, amount and whether the last payment came on the expected day" },
+        { level: "outcome", method: "survey", status: "amber", text: "§12A Q24–25 record what the last grant was spent on — self-reported use, not a measured consumption or food-security effect" },
+        { level: "impact", method: "microsim", status: "amber", text: "World Bank scale-up on NLSS: ₦5,000 lifts about 4.4m people out of poverty, ₦10,000 about 8.7m — perfect targeting, no delay, benefit size not timing" },
+        { level: "outcome", method: "ie", status: "amber", text: "DiD on a payment-reliability upgrade against later-upgrade areas; exploratory unless two pre-upgrade food-security measurements show parallel trends" },
+        { level: "outcome", method: "qual", status: "amber", text: "Spending calendars around recent payment cycles on which purchases are postponed and who eats less when a transfer is late or partial" },
+        { level: "impact", method: "qual", status: "amber", text: "Payment-journey mapping with recipients, registered non-recipients and excluded households on collection costs, informal fees and who controls the cash" }
       ],
       logbook: [
         { wk: 1, confidence: 3, moved: "Published programme information supports a starting assessment, but evidence on payment timing against amounts or coverage is limited", feedback_from: "Habambi Philemon Habambi (Fellow Evidence Lead)", changed: "Reframed the question as a choice among payment regularity, transfer size and coverage over a 12-month horizon" },
-        { wk: 2, confidence: 3, moved: "2022 beneficiary totals and the ₦5,000 entitlement establish scale and design, but not delivery compliance or household benefit", feedback_from: "Ngozi Blessing Felix (Ministry of Finance)", changed: "Specified the on-time and in-full payment indicator and set the three options against a single 12-month budget" }
+        { wk: 2, confidence: 3, moved: "2022 beneficiary totals and the ₦5,000 entitlement establish scale and design, but not delivery compliance or household benefit", feedback_from: "Ngozi Blessing Felix (Ministry of Finance)", changed: "Specified the on-time and in-full payment indicator and set the three options against a single 12-month budget" },
+        { wk: 3, confidence: 3, moved: "The NLSS holds more HUP-specific data than expected and last-payment reporting can be examined, but delivery compliance for every scheduled cycle cannot be inferred", feedback_from: "Felix and Aitimova (NSO)", changed: "Audited §12A Q17–20, corrected the marginal cost reading to about ₦157,000 per additional poverty exit, and moved to cycle-level administrative linkage with a 200-household pilot" },
+        { wk: 4, confidence: 3, moved: "A prospective DiD is possible only if a planned upgrade and credible comparison areas exist, so causal confidence holds at 3", feedback_from: "Ngozi Blessing Felix (social partner)", changed: "Added pre-upgrade food-security measurements rather than relying on payment records alone, explicit parallel-trend and placebo checks, and a rule to make no causal claim if they fail" },
+        { wk: 5, confidence: 3, moved: "Week 3 changed the most — a higher transfer can be simulated but not compared with predictable payment; Week 5 supplies the missing mechanism", feedback_from: "Ngozi Blessing Felix (community representative)", changed: "Defined three outcomes, sampled beyond the registers to reach excluded and homebound households, added payment-journey methods and made the payment audit the Week 6 priority" },
+        { wk: 6, confidence: 3, moved: "Published transfer scenarios clarify what benefit size might do; actual delivery and causal welfare effects remain untested", feedback_from: "Live session — Council verdict pending at submission", changed: "Completed the gap map and three priorities, led by an independent payment-to-welfare study with a monthly exception dashboard and independent village outreach as quick wins" },
+        { wk: 7, confidence: 3, moved: "Unchanged at 3 after the Council: the discussion improved the plan but did not close the welfare evidence gap", feedback_from: "Council as Chief of Staff", changed: "Delivered the memo: correct the delivery failures first, but say plainly that neither simulated gains from a larger grant nor documented delays settle which option does most, so a verified payment trail and independent household evidence come before ranking them" }
       ] },
 
     { id: "p-habambi", name: "Habambi Philemon Habambi", country: "Tanzania", region: "Africa",
